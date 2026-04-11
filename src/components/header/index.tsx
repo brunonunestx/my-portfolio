@@ -1,8 +1,10 @@
 import { useState, useEffect } from "react";
 import { useTranslation } from "react-i18next";
+import { useAchievements } from "../achievements";
 
 export function Header() {
   const { t, i18n } = useTranslation("common");
+  const { unlock } = useAchievements();
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -28,6 +30,7 @@ export function Header() {
 
   const toggleLang = () => {
     i18n.changeLanguage(i18n.language === "en-US" ? "pt-BR" : "en-US");
+    unlock("POLYGLOT");
   };
 
   return (

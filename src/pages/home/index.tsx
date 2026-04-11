@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
+import { useAchievements } from "../../components/achievements";
+import { SkillTree } from "../../components/skill-tree";
 
 function useVisible() {
   const ref = useRef<HTMLDivElement>(null);
@@ -22,6 +24,38 @@ function useVisible() {
   }, []);
 
   return { ref, visible };
+}
+
+function useExplorerTracking() {
+  const { unlock } = useAchievements();
+  const visited = useRef(new Set<string>());
+  const SECTIONS = ["about", "skills", "experience", "education", "contact"];
+
+  useEffect(() => {
+    const observers: IntersectionObserver[] = [];
+
+    SECTIONS.forEach((id) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+
+      const obs = new IntersectionObserver(
+        ([entry]) => {
+          if (entry.isIntersecting) {
+            visited.current.add(id);
+            if (visited.current.size >= SECTIONS.length) unlock("STALKER");
+            obs.disconnect();
+          }
+        },
+        { threshold: 0.2 },
+      );
+
+      obs.observe(el);
+      observers.push(obs);
+    });
+
+    return () => observers.forEach((o) => o.disconnect());
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [unlock]);
 }
 
 function Section({
@@ -207,75 +241,7 @@ function AboutSection() {
   );
 }
 
-// ─── Skills ──────────────────────────────────────────────────────────────────
-
-const SKILL_CATEGORIES = [
-  {
-    key: "backend",
-    skills: ["Node.js", "NestJS", "TypeScript", "Go", "Python"],
-    color: "cyan",
-  },
-  {
-    key: "frontend",
-    skills: ["React", "Next.js", "Vite", "Tailwind", "HTML", "CSS"],
-    color: "violet",
-  },
-  {
-    key: "databases",
-    skills: ["PostgreSQL", "MongoDB", "MySQL", "DynamoDB"],
-    color: "emerald",
-  },
-  {
-    key: "devops",
-    skills: [
-      "Docker",
-      "Kubernetes",
-      "Terraform",
-      "AWS S3",
-      "CloudFront",
-      "ECS",
-      "Route 53",
-    ],
-    color: "orange",
-  },
-  {
-    key: "architecture",
-    skills: [
-      "REST APIs",
-      "GraphQL",
-      "WebSockets",
-      "CI/CD",
-      "SOLID",
-      "Design Patterns",
-    ],
-    color: "pink",
-  },
-  {
-    key: "services",
-    skills: ["RabbitMQ", "SQS", "Redis", "BullMQ"],
-    color: "amber",
-  },
-] as const;
-
-type SkillColor = (typeof SKILL_CATEGORIES)[number]["color"];
-
-const CHIP_BORDER_CLASSES: Record<SkillColor, string> = {
-  cyan: "border-l-cyan-500/80",
-  violet: "border-l-violet-500/80",
-  emerald: "border-l-emerald-500/80",
-  orange: "border-l-orange-500/80",
-  pink: "border-l-pink-500/80",
-  amber: "border-l-amber-500/80",
-};
-
-const LABEL_COLOR_CLASSES: Record<SkillColor, string> = {
-  cyan: "text-cyan-400",
-  violet: "text-violet-400",
-  emerald: "text-emerald-400",
-  orange: "text-orange-400",
-  pink: "text-pink-400",
-  amber: "text-amber-400",
-};
+// ─── Skills (Skill Tree) ─────────────────────────────────────────────────────
 
 function SkillsSection() {
   const { t } = useTranslation("common");
@@ -290,38 +256,7 @@ function SkillsSection() {
         }`}
       >
         <SectionTitle title={t("skills.title")} />
-        <div className="space-y-5">
-          {SKILL_CATEGORIES.map((cat) => (
-            <div
-              key={cat.key}
-              className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4"
-            >
-              <span
-                className={`sm:hidden text-xs font-mono uppercase tracking-wider ${LABEL_COLOR_CLASSES[cat.color]}`}
-              >
-                {t(`skills.${cat.key}`)}
-              </span>
-              <div className="hidden sm:flex items-center gap-4 w-28 flex-shrink-0 justify-end">
-                <span
-                  className={`text-xs font-mono uppercase tracking-wider ${LABEL_COLOR_CLASSES[cat.color]}`}
-                >
-                  {t(`skills.${cat.key}`)}
-                </span>
-              </div>
-              <div className="w-px self-stretch bg-slate-800 flex-shrink-0 hidden sm:block" />
-              <div className="flex flex-wrap gap-2">
-                {cat.skills.map((skill) => (
-                  <span
-                    key={skill}
-                    className={`bg-slate-900/70 border border-slate-800 border-l-[3px] ${CHIP_BORDER_CLASSES[cat.color]} font-mono text-xs px-3.5 py-2 rounded-md whitespace-nowrap text-slate-300`}
-                  >
-                    {skill}
-                  </span>
-                ))}
-              </div>
-            </div>
-          ))}
-        </div>
+        <SkillTree />
       </div>
     </Section>
   );
@@ -619,6 +554,8 @@ function ContactSection() {
 // ─── Page ─────────────────────────────────────────────────────────────────────
 
 export default function Home() {
+  useExplorerTracking();
+
   return (
     <main>
       <HeroSection />

@@ -33,7 +33,14 @@
     "databases": "Banco de Dados",
     "devops": "DevOps & Cloud",
     "architecture": "Arquitetura & Práticas",
-    "services": "Serviços & Filas"
+    "services": "Serviços & Filas",
+    "tree": {
+      "selected_node": "nó selecionado",
+      "dependencies": "dependências",
+      "unlocks": "desbloqueia",
+      "foundation": "Fundação",
+      "cloud_delivery": "Entrega em cloud"
+    }
   },
   "experience": {
     "title": "Experiência",
@@ -96,6 +103,40 @@
     "email_label": "E-mail",
     "phone_label": "Telefone",
     "location_label": "Localização"
+  },
+  "achievements": {
+    "title": "Conquistas",
+    "progress": "{{unlocked}} / {{total}} desbloqueadas",
+    "unlocked_toast": "conquista desbloqueada",
+    "locked": "bloqueada",
+    "hidden_description": "???",
+    "items": {
+      "ONLINE": {
+        "label": "ONLINE",
+        "description": "Visitou o portfólio",
+        "image_alt": "Distintivo de conquista online"
+      },
+      "STALKER": {
+        "label": "STALKER",
+        "description": "Leu todas as seções",
+        "image_alt": "Lupa sobre pilha de papéis"
+      },
+      "POLYGLOT": {
+        "label": "POLYGLOT",
+        "description": "Trocou o idioma",
+        "image_alt": "Globo colorido com símbolo de código"
+      },
+      "HACKER": {
+        "label": "HACKER",
+        "description": "Abriu o terminal",
+        "image_alt": "Terminal moderno com prompt verde"
+      },
+      "SKILL_CHECKER": {
+        "label": "SKILL_CHECKER",
+        "description": "Explorou 5+ nós na árvore de habilidades",
+        "image_alt": "Árvore de habilidades colorida e conectada"
+      }
+    }
   },
   "footer": {
     "rights": "Todos os direitos reservados.",

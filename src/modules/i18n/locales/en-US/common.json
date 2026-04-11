@@ -33,7 +33,14 @@
     "databases": "Databases",
     "devops": "DevOps & Cloud",
     "architecture": "Architecture & Practices",
-    "services": "Services & Queues"
+    "services": "Services & Queues",
+    "tree": {
+      "selected_node": "selected node",
+      "dependencies": "dependencies",
+      "unlocks": "unlocks",
+      "foundation": "Foundation",
+      "cloud_delivery": "Cloud delivery"
+    }
   },
   "experience": {
     "title": "Experience",
@@ -96,6 +103,40 @@
     "email_label": "Email",
     "phone_label": "Phone",
     "location_label": "Location"
+  },
+  "achievements": {
+    "title": "Achievements",
+    "progress": "{{unlocked}} / {{total}} unlocked",
+    "unlocked_toast": "achievement unlocked",
+    "locked": "locked",
+    "hidden_description": "???",
+    "items": {
+      "ONLINE": {
+        "label": "ONLINE",
+        "description": "Visited the portfolio",
+        "image_alt": "Online achievement badge"
+      },
+      "STALKER": {
+        "label": "STALKER",
+        "description": "Read every section",
+        "image_alt": "Magnifying glass over a stack of papers"
+      },
+      "POLYGLOT": {
+        "label": "POLYGLOT",
+        "description": "Switched language",
+        "image_alt": "Colorful globe with a code symbol"
+      },
+      "HACKER": {
+        "label": "HACKER",
+        "description": "Opened the terminal",
+        "image_alt": "Modern terminal with green prompt"
+      },
+      "SKILL_CHECKER": {
+        "label": "SKILL_CHECKER",
+        "description": "Explored 5+ nodes in the skill tree",
+        "image_alt": "Colorful connected skill tree"
+      }
+    }
   },
   "footer": {
     "rights": "All rights reserved.",
