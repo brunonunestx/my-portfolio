@@ -1,9 +1,104 @@
 {
-  "header": {
-    "title": "Welcome to My Portfolio",
-    "home": "Home",
+  "nav": {
     "about": "About",
-    "projects": "Projects",
+    "skills": "Skills",
+    "experience": "Experience",
+    "education": "Education",
     "contact": "Contact"
+  },
+  "hero": {
+    "greeting": "Hello, I'm",
+    "name": "Bruno Nunes Teixeira",
+    "role": "Fullstack Developer",
+    "tagline": "Building scalable APIs and web applications with Node.js, TypeScript and AWS.",
+    "cta_contact": "Get in Touch",
+    "cta_github": "GitHub",
+    "scroll_down": "scroll down"
+  },
+  "about": {
+    "title": "About Me",
+    "description": "Fullstack Developer with over 3 years of experience building web applications and scalable APIs. I work with Node.js (NestJS), TypeScript and AWS, including payment systems, external integrations and distributed architectures. Practical experience with DevOps, cloud infrastructure, and a focus on performance, cost efficiency and code quality.",
+    "differentials_title": "What sets me apart",
+    "differentials": [
+      "Cloud infrastructure experience and cost optimization",
+      "Product-oriented vision and business value generation",
+      "Comfortable with both monolithic and microservices architectures",
+      "Strong backend foundation with fullstack delivery capability"
+    ]
+  },
+  "skills": {
+    "title": "Skills",
+    "backend": "Backend",
+    "frontend": "Frontend",
+    "databases": "Databases",
+    "devops": "DevOps & Cloud",
+    "architecture": "Architecture & Practices",
+    "services": "Services & Queues"
+  },
+  "experience": {
+    "title": "Experience",
+    "present": "Present",
+    "jobs": {
+      "scoder": {
+        "title": "Fullstack Developer",
+        "company": "Scoder Tech Studio",
+        "period": "Jul 2025 – Present",
+        "items": [
+          "Scalable API development using NestJS and TypeScript",
+          "Integration with payment gateways and external systems",
+          "Real-time communication implementation via WebSockets",
+          "Deploy and maintenance of applications on AWS (S3, CloudFront, ECS)",
+          "CI/CD pipelines and containerized environments with Docker",
+          "Logging and monitoring implementation for improved observability"
+        ]
+      },
+      "smartagri_jr": {
+        "title": "Fullstack Developer Jr.",
+        "company": "Smart Agri",
+        "period": "Apr 2024 – Jul 2025",
+        "items": [
+          "Development and maintenance of web applications using React and Node.js",
+          "Creation and evolution of REST APIs",
+          "Data modeling and integration with relational and non-relational databases",
+          "Participation in architecture decisions and performance improvements"
+        ]
+      },
+      "smartagri_intern": {
+        "title": "Fullstack Intern",
+        "company": "Smart Agri",
+        "period": "Jan 2023 – Apr 2024",
+        "items": [
+          "Support in frontend and backend feature development",
+          "Bug fixes and improvements in existing systems",
+          "Hands-on learning of software architecture and development best practices"
+        ]
+      }
+    }
+  },
+  "education": {
+    "title": "Education",
+    "items": {
+      "inatel": {
+        "degree": "Computer Engineering",
+        "school": "INATEL",
+        "period": "2023 – 2028"
+      },
+      "ete": {
+        "degree": "Technical Degree in Systems Development",
+        "school": "ETE FMC",
+        "period": "2020 – 2023"
+      }
+    }
+  },
+  "contact": {
+    "title": "Get in Touch",
+    "subtitle": "Interested in working together? Let's connect.",
+    "email_label": "Email",
+    "phone_label": "Phone",
+    "location_label": "Location"
+  },
+  "footer": {
+    "rights": "All rights reserved.",
+    "lang_switch": "PT-BR"
   }
 }

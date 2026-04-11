@@ -1,12 +1,13 @@
 import { Header, Footer } from "./components";
+import Home from "./pages/home";
 
 function App() {
   return (
-    <>
+    <div className="bg-slate-950 min-h-screen">
       <Header />
-      <div className="bg-blue-500"> Meu portfolio </div>
+      <Home />
       <Footer />
-    </>
+    </div>
   );
 }
 
